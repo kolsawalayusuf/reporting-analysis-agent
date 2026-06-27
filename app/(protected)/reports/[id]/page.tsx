@@ -29,12 +29,21 @@ export default async function ReportDetailPage({ params }: ReportDetailPageProps
             {report.report_name ?? "Untitled report"}
           </h2>
           <p className="mt-2 text-sm leading-6 text-muted">
-            Dashboard generation will be added in Phase 1C.
+            Use the analysis assistant to summarize preview data and generate
+            supported dashboard drafts.
           </p>
         </div>
-        <span className="inline-flex w-fit rounded-full bg-white px-3 py-1.5 text-sm font-medium text-ink shadow-sm ring-1 ring-line">
-          {statusLabel(report.processing_status)}
-        </span>
+        <div className="flex flex-col gap-3 sm:items-end">
+          <span className="inline-flex w-fit rounded-full bg-white px-3 py-1.5 text-sm font-medium text-ink shadow-sm ring-1 ring-line">
+            {statusLabel(report.processing_status)}
+          </span>
+          <Link
+            className="inline-flex rounded-md bg-ink px-4 py-2.5 text-sm font-semibold text-white hover:bg-black"
+            href={`/reports/${report.id}/analyze`}
+          >
+            Analyze report
+          </Link>
+        </div>
       </div>
 
       <div className="mt-8 grid gap-6 lg:grid-cols-[1fr_340px]">
